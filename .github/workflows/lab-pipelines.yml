@@ -1,0 +1,168 @@
+name: Laboratory Pipelines
+
+on:
+  push:
+    paths:
+      - "Lab*/**"
+      - ".github/workflows/lab-pipelines.yml"
+      - ".github/agents/**"
+  pull_request:
+    paths:
+      - "Lab*/**"
+      - ".github/workflows/lab-pipelines.yml"
+      - ".github/agents/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: labs-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  discover-labs:
+    name: Discover laboratory directories
+    runs-on: ubuntu-latest
+    outputs:
+      labs: ${{ steps.labs.outputs.labs }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build dynamic Lab matrix
+        id: labs
+        shell: bash
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          from pathlib import Path
+          import json
+
+          labs = []
+          for lab in sorted(Path(".").iterdir(), key=lambda path: path.name):
+              if not lab.is_dir() or not lab.name.startswith("Lab"):
+                  continue
+
+              if (
+                  list(lab.glob("*.py"))
+                  or (lab / "pyproject.toml").is_file()
+                  or (lab / "requirements.txt").is_file()
+                  or (lab / "requirements-dev.txt").is_file()
+              ):
+                  language = "python"
+              elif (lab / "package.json").is_file():
+                  language = "node"
+              elif (
+                  (lab / "pom.xml").is_file()
+                  or (lab / "build.gradle").is_file()
+                  or (lab / "build.gradle.kts").is_file()
+                  or (lab / "mvnw").is_file()
+                  or (lab / "gradlew").is_file()
+              ):
+                  language = "java"
+              elif list(lab.glob("*.sln")) or list(lab.glob("*.csproj")):
+                  language = "dotnet"
+              elif (
+                  (lab / "CMakeLists.txt").is_file()
+                  or (lab / "Makefile").is_file()
+                  or (lab / "meson.build").is_file()
+              ):
+                  language = "cpp"
+              elif (lab / "go.mod").is_file():
+                  language = "go"
+              elif (lab / "Cargo.toml").is_file():
+                  language = "rust"
+              else:
+                  language = "unknown"
+
+              labs.append({"name": lab.name, "language": language})
+
+          if not labs:
+              raise SystemExit("No top-level Lab* directories discovered")
+
+          print("labs=" + json.dumps(labs))
+          PY
+
+  test-labs:
+    name: ${{ matrix.lab.name }} - Python laboratory
+    needs: discover-labs
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lab: ${{ fromJSON(needs.discover-labs.outputs.labs) }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Reject unsupported lab toolchain
+        if: matrix.lab.language != 'python'
+        shell: bash
+        env:
+          LAB_DIR: ${{ matrix.lab.name }}
+          LAB_LANGUAGE: ${{ matrix.lab.language }}
+        run: |
+          echo "Unsupported toolchain '$LAB_LANGUAGE' for $LAB_DIR in this Python-only project pipeline." >&2
+          exit 1
+
+      - name: Set up Python 3.13
+        if: matrix.lab.language == 'python'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+          cache-dependency-path: "${{ matrix.lab.name }}/requirements*.txt"
+
+      - name: Install laboratory dependencies
+        if: matrix.lab.language == 'python'
+        shell: bash
+        env:
+          LAB_DIR: ${{ matrix.lab.name }}
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f "$LAB_DIR/requirements-dev.txt" ]; then
+            python -m pip install -r "$LAB_DIR/requirements-dev.txt"
+          elif [ -f "$LAB_DIR/requirements.txt" ]; then
+            python -m pip install -r "$LAB_DIR/requirements.txt"
+          else
+            python -m pip install pytest
+          fi
+
+      - name: Compile laboratory
+        if: matrix.lab.language == 'python'
+        shell: bash
+        env:
+          LAB_DIR: ${{ matrix.lab.name }}
+        run: python -m compileall -q "$LAB_DIR"
+
+      - name: Run laboratory demo
+        if: matrix.lab.language == 'python'
+        shell: bash
+        env:
+          LAB_DIR: ${{ matrix.lab.name }}
+        run: |
+          cd "$LAB_DIR"
+          if [ -f main.py ]; then
+            python main.py
+          else
+            echo "Missing main.py in $LAB_DIR" >&2
+            exit 1
+          fi
+
+      - name: Run laboratory test suite
+        if: matrix.lab.language == 'python'
+        shell: bash
+        env:
+          LAB_DIR: ${{ matrix.lab.name }}
+        run: |
+          cd "$LAB_DIR"
+          if [ -d tests ]; then
+            python -m pytest -q tests
+          elif [ -d test ]; then
+            python -m pytest -q test
+          else
+            echo "Missing tests/ or test/ directory in $LAB_DIR" >&2
+            exit 1
+          fi
+

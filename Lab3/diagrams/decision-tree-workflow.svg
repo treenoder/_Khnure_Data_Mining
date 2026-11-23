@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title description">
+  <title id="title">Workflow навчання та оцінки дерева рішень на Wine</title>
+  <desc id="description">Wine розділяється на train і test. Параметри дерева підбираються лише крос-валідацією на train. Фінальні метрики отримуються один раз на test.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #1f2937; }
+    .title { font-size: 34px; font-weight: 700; }
+    .label { font-size: 21px; text-anchor: middle; }
+    .small { font-size: 17px; text-anchor: middle; fill: #475569; }
+    .box { fill: #f8fafc; stroke: #94a3b8; stroke-width: 3; }
+    .blue { fill: #dbeafe; stroke: #2563eb; }
+    .green { fill: #dcfce7; stroke: #15803d; }
+    .orange { fill: #ffedd5; stroke: #ea580c; }
+    .violet { fill: #ede9fe; stroke: #7c3aed; }
+    .arrow { fill: none; stroke: #475569; stroke-width: 4; marker-end: url(#arrowhead); }
+    .dashed { fill: none; stroke: #ea580c; stroke-width: 4; stroke-dasharray: 12 8; marker-end: url(#arroworange); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#475569"/>
+    </marker>
+    <marker id="arroworange" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+  <rect width="1536" height="1024" fill="#ffffff"/>
+  <text class="title" x="768" y="62" text-anchor="middle">Lab3: impurity, CV і фінальна оцінка</text>
+
+  <rect class="box blue" x="578" y="110" width="380" height="110" rx="18"/>
+  <text class="label" x="768" y="150">Wine dataset</text>
+  <text class="small" x="768" y="184">178 рядків · 13 ознак · 3 класи</text>
+
+  <path class="arrow" d="M768,220 L768,278"/>
+  <rect class="box" x="548" y="278" width="440" height="100" rx="18"/>
+  <text class="label" x="768" y="315">Стратифікований train/test split</text>
+  <text class="small" x="768" y="349">train 133 · test 45 · random_state 7</text>
+
+  <path class="arrow" d="M548,328 L420,328 L420,430"/>
+  <path class="dashed" d="M988,328 L1116,328 L1116,430"/>
+
+  <rect class="box green" x="135" y="430" width="570" height="390" rx="22"/>
+  <text class="label" x="420" y="475">Навчання та добір параметрів</text>
+  <rect class="box" x="205" y="548" width="430" height="82" rx="14"/>
+  <text class="label" x="420" y="595">StratifiedKFold</text>
+  <path class="arrow" d="M420,630 L420,670"/>
+  <rect class="box" x="205" y="670" width="430" height="82" rx="14"/>
+  <text class="label" x="420" y="717">criterion × depth × leaf × alpha</text>
+  <text class="small" x="420" y="795">108 комбінацій · scoring = f1_macro</text>
+
+  <rect class="box orange" x="830" y="430" width="570" height="390" rx="22"/>
+  <text class="label" x="1115" y="475">Test: тільки фінальна оцінка</text>
+  <rect class="box" x="900" y="548" width="430" height="82" rx="14"/>
+  <text class="label" x="1115" y="595">Один refit на всьому train</text>
+  <path class="arrow" d="M1115,630 L1115,670"/>
+  <rect class="box" x="900" y="670" width="430" height="82" rx="14"/>
+  <text class="label" x="1115" y="717">Один predict на test</text>
+  <text class="small" x="1115" y="795">accuracy · macro-F1 · confusion matrix</text>
+
+  <rect class="box violet" x="390" y="870" width="756" height="82" rx="14"/>
+  <text class="label" x="768" y="916">Пояснення моделі: tree plot і top feature importances</text>
+  <text class="small" x="768" y="998">Тестові дані не можуть повторно обирати параметри моделі.</text>
+</svg>

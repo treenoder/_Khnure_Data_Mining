@@ -1,0 +1,22 @@
+flowchart LR
+    X["Iris: довжина та ширина пелюстки"] --> Split["Стратифікований train/test split"]
+
+    Split --> Train["Навчальна частина"]
+    Split --> Test["Тестова частина"]
+
+    X --> KM["K-Means branch"]
+    KM --> ScaleK["none / minmax / standard"]
+    ScaleK --> KGrid["K = 2, 3, 4, 5"]
+    KGrid --> Sil["Silhouette: внутрішня оцінка"]
+    KGrid -.-> ARI["ARI: мітки лише після fit"]
+
+    Train --> CV["StratifiedKFold 5-fold"]
+    CV --> Grid["scaler × k × p"]
+    Grid --> Refit["Refit найкращого Pipeline на train"]
+    Refit --> KNNPred["k-NN predict"]
+    Test --> KNNPred
+    KNNPred --> Metrics["accuracy / macro-F1 / confusion matrix"]
+
+    Sil --> Report["Звіт та візуальне порівняння"]
+    ARI --> Report
+    Metrics --> Report

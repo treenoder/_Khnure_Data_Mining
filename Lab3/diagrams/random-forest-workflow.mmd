@@ -1,0 +1,13 @@
+flowchart LR
+    Train["Train data"] --> Boot["Bootstrap sampling"]
+    Boot --> T1["Дерево 1"]
+    Boot --> T2["Дерево 2"]
+    Boot --> TM["Дерево M"]
+    T1 --> Vote["Majority / probability vote"]
+    T2 --> Vote
+    TM --> Vote
+    Vote --> Test["Один фінальний прогноз"]
+    Test --> Metrics["accuracy / macro-F1 / confusion matrix"]
+    T1 -. OOB predictions .-> OOB["OOB accuracy"]
+    T2 -. OOB predictions .-> OOB
+    TM -. OOB predictions .-> OOB

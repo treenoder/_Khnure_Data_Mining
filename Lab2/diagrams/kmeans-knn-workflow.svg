@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title description">
+  <title id="title">Паралельний workflow Lab2 для K-Means і k-NN</title>
+  <desc id="description">Iris-ознаки розділяються для K-Means без учителя та k-NN з учителем. Тестова частина Iris використовується лише для фінальної оцінки k-NN.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #1f2937; }
+    .title { font-size: 34px; font-weight: 700; }
+    .box { fill: #f8fafc; stroke: #94a3b8; stroke-width: 3; }
+    .blue { fill: #dbeafe; stroke: #2563eb; }
+    .green { fill: #dcfce7; stroke: #15803d; }
+    .orange { fill: #ffedd5; stroke: #ea580c; }
+    .violet { fill: #ede9fe; stroke: #7c3aed; }
+    .label { font-size: 20px; text-anchor: middle; }
+    .small { font-size: 17px; text-anchor: middle; fill: #475569; }
+    .arrow { fill: none; stroke: #475569; stroke-width: 4; marker-end: url(#arrowhead); }
+    .dashed { fill: none; stroke: #ea580c; stroke-width: 4; stroke-dasharray: 12 8; marker-end: url(#arroworange); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#475569"/>
+    </marker>
+    <marker id="arroworange" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect width="1536" height="1024" fill="#ffffff"/>
+  <text class="title" x="768" y="62" text-anchor="middle">Lab2: два різні навчальні workflow</text>
+
+  <rect class="box blue" x="578" y="110" width="380" height="110" rx="18"/>
+  <text class="label" x="768" y="150">Iris: довжина та ширина пелюстки</text>
+  <text class="small" x="768" y="184">150 спостережень · 2 ознаки · 3 види</text>
+
+  <path class="arrow" d="M768,220 L768,278"/>
+  <rect class="box" x="548" y="278" width="440" height="100" rx="18"/>
+  <text class="label" x="768" y="315">Стратифікований train/test split</text>
+  <text class="small" x="768" y="349">train 120 · test 30 · random_state 7</text>
+
+  <path class="arrow" d="M548,328 L420,328 L420,430"/>
+  <path class="arrow" d="M988,328 L1116,328 L1116,430"/>
+
+  <rect class="box blue" x="135" y="430" width="570" height="390" rx="22"/>
+  <text class="label" x="420" y="475">K-Means: без учителя</text>
+  <text class="small" x="420" y="510">масштабування не отримує мітки видів</text>
+  <rect class="box" x="205" y="548" width="430" height="82" rx="14"/>
+  <text class="label" x="420" y="595">none / minmax / standard</text>
+  <path class="arrow" d="M420,630 L420,670"/>
+  <rect class="box" x="205" y="670" width="430" height="82" rx="14"/>
+  <text class="label" x="420" y="717">K = 2, 3, 4, 5</text>
+  <text class="small" x="420" y="795">silhouette вимірює структуру кластерів</text>
+  <path class="dashed" d="M420,820 L420,870"/>
+  <rect class="box orange" x="205" y="870" width="430" height="82" rx="14"/>
+  <text class="label" x="420" y="917">ARI: лише постфактум-порівняння з видами</text>
+
+  <rect class="box green" x="830" y="430" width="570" height="390" rx="22"/>
+  <text class="label" x="1115" y="475">k-NN: з учителем</text>
+  <text class="small" x="1115" y="510">train CV добирає конфігурацію; test не має брати участі</text>
+  <rect class="box" x="900" y="548" width="430" height="82" rx="14"/>
+  <text class="label" x="1115" y="595">StratifiedKFold 5-fold</text>
+  <path class="arrow" d="M1115,630 L1115,670"/>
+  <rect class="box" x="900" y="670" width="430" height="82" rx="14"/>
+  <text class="label" x="1115" y="717">scaler × k × p</text>
+  <text class="small" x="1115" y="795">refit найкращого Pipeline на всій train-part</text>
+  <path class="dashed" d="M1115,820 L1115,870"/>
+  <rect class="box violet" x="900" y="870" width="430" height="82" rx="14"/>
+  <text class="label" x="1115" y="917">test: accuracy · macro-F1 · confusion matrix</text>
+
+  <text class="small" x="768" y="998">Звіт має розрізняти внутрішню структуру, зовнішню узгодженість і якість класифікації.</text>
+</svg>

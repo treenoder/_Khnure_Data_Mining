@@ -1,0 +1,10 @@
+flowchart TD
+    P["Батько: labels [A,A,B,B]"] --> Split["Поріг xj <= t"]
+    Split --> L["Ліво: [A,A]"]
+    Split --> R["Право: [B,B]"]
+    P --> I["Impurity батька"]
+    L --> IL["Impurity 0"]
+    R --> IR["Impurity 0"]
+    I --> Gain["gain = I - weighted children"]
+    IL --> Gain
+    IR --> Gain

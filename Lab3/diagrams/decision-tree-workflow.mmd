@@ -1,0 +1,13 @@
+flowchart LR
+    X["Wine: 13 ознак"] --> Split["Стратифікований train/test split"]
+    Split --> Train["Train: 133"]
+    Split --> Test["Test: 45"]
+    Train --> CV["StratifiedKFold"]
+    CV --> Grid["Gini/entropy × depth × leaf × alpha"]
+    Grid --> Best["Найкращий f1_macro"]
+    Best --> Refit["Refit на всьому train"]
+    Refit --> Predict["Один predict на test"]
+    Test --> Predict
+    Predict --> Metrics["accuracy / macro-F1 / confusion matrix"]
+    Predict --> Plot["Дерево та матриця помилок"]
+    Refit --> Importances["Top feature importances"]

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title description">
+  <title id="title">Random Forest: bootstrap, voting і OOB score</title>
+  <desc id="description">Train data створює bootstrap-дерева з випадковим набором ознак. Дерева голосують за фінальний прогноз, а out-of-bag рядки формують OOB accuracy.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #1f2937; }
+    .title { font-size: 34px; font-weight: 700; }
+    .label { font-size: 21px; text-anchor: middle; }
+    .small { font-size: 17px; text-anchor: middle; fill: #475569; }
+    .box { fill: #f8fafc; stroke: #94a3b8; stroke-width: 3; }
+    .blue { fill: #dbeafe; stroke: #2563eb; }
+    .green { fill: #dcfce7; stroke: #15803d; }
+    .orange { fill: #ffedd5; stroke: #ea580c; }
+    .violet { fill: #ede9fe; stroke: #7c3aed; }
+    .arrow { fill: none; stroke: #475569; stroke-width: 4; marker-end: url(#arrowhead); }
+    .dashed { fill: none; stroke: #ea580c; stroke-width: 4; stroke-dasharray: 12 8; marker-end: url(#arroworange); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#475569"/>
+    </marker>
+    <marker id="arroworange" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+  <rect width="1536" height="1024" fill="#ffffff"/>
+  <text class="title" x="768" y="62" text-anchor="middle">Random Forest: bagging, ознаки та OOB</text>
+
+  <rect class="box blue" x="578" y="110" width="380" height="110" rx="18"/>
+  <text class="label" x="768" y="150">Train data: Wine</text>
+  <text class="small" x="768" y="184">133 рядки · 13 ознак · 3 класи</text>
+
+  <path class="arrow" d="M768,220 L768,278"/>
+  <rect class="box violet" x="548" y="278" width="440" height="100" rx="18"/>
+  <text class="label" x="768" y="315">Bootstrap sampling</text>
+  <text class="small" x="768" y="349">повтори + пропущені OOB-рядки</text>
+
+  <path class="arrow" d="M548,328 L340,328 L340,430"/>
+  <path class="arrow" d="M768,378 L768,430"/>
+  <path class="arrow" d="M988,328 L1196,328 L1196,430"/>
+
+  <rect class="box green" x="155" y="430" width="370" height="150" rx="18"/>
+  <text class="label" x="340" y="478">Дерево 1</text>
+  <text class="small" x="340" y="516">bootstrap + max_features</text>
+  <text class="small" x="340" y="550">прогноз h1(x)</text>
+
+  <rect class="box green" x="583" y="430" width="370" height="150" rx="18"/>
+  <text class="label" x="768" y="478">Дерево 2</text>
+  <text class="small" x="768" y="516">інша bootstrap-вибірка</text>
+  <text class="small" x="768" y="550">прогноз h2(x)</text>
+
+  <rect class="box green" x="1011" y="430" width="370" height="150" rx="18"/>
+  <text class="label" x="1196" y="478">Дерево M</text>
+  <text class="small" x="1196" y="516">інший feature subset</text>
+  <text class="small" x="1196" y="550">прогноз hM(x)</text>
+
+  <path class="arrow" d="M340,580 L630,700"/>
+  <path class="arrow" d="M768,580 L768,700"/>
+  <path class="arrow" d="M1196,580 L906,700"/>
+
+  <rect class="box orange" x="508" y="700" width="520" height="120" rx="18"/>
+  <text class="label" x="768" y="746">Majority vote або average probabilities</text>
+  <text class="small" x="768" y="786">фінальний клас Random Forest</text>
+
+  <path class="arrow" d="M768,820 L768,870"/>
+  <rect class="box" x="508" y="870" width="520" height="100" rx="18"/>
+  <text class="label" x="768" y="912">Test: accuracy + macro-F1 + matrix</text>
+
+  <path class="dashed" d="M525,505 L170,505 L170,775 L508,775"/>
+  <rect class="box violet" x="85" y="775" width="255" height="100" rx="18"/>
+  <text class="label" x="212" y="818">OOB predictions</text>
+  <text class="small" x="212" y="852">OOB accuracy</text>
+</svg>

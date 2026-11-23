@@ -42,3 +42,7 @@ pytest_cache/
 .idea/
 *.swp
 *.swo
+
+# --- Teacher-only lab artifacts ---
+TEACHER_ANSWERS.md
+

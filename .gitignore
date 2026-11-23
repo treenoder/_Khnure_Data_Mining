@@ -1,0 +1,19 @@
+.github/agents/university-lab-authoring.agent.md
+
+
+# Lab1 teacher-only artifact
+Lab1/TEACHER_ANSWERS.md
+
+# Lab2 teacher-only artifact
+Lab2/TEACHER_ANSWERS.md
+
+# Lab3 teacher-only artifact
+Lab3/TEACHER_ANSWERS.md
+
+# Python caches and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+venv/
+env/

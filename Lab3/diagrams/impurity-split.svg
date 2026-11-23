@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024" role="img" aria-labelledby="title description">
+  <title id="title">Weighted impurity gain під час поділу дерева</title>
+  <desc id="description">Батьківський вузол [A,A,B,B] розділяється порогом на чисті лівий і правий вузли. Weighted child impurity дорівнює нулю, тому gain дорівнює impurity батька.</desc>
+  <style>
+    text { font-family: "Segoe UI", Arial, sans-serif; fill: #1f2937; }
+    .title { font-size: 34px; font-weight: 700; }
+    .label { font-size: 22px; text-anchor: middle; }
+    .small { font-size: 18px; text-anchor: middle; fill: #475569; }
+    .box { fill: #f8fafc; stroke: #94a3b8; stroke-width: 3; }
+    .parent { fill: #ede9fe; stroke: #7c3aed; }
+    .left { fill: #dcfce7; stroke: #15803d; }
+    .right { fill: #dbeafe; stroke: #2563eb; }
+    .gain { fill: #ffedd5; stroke: #ea580c; }
+    .arrow { fill: none; stroke: #475569; stroke-width: 5; marker-end: url(#arrowhead); }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="1536" height="1024" fill="#ffffff"/>
+  <text class="title" x="768" y="62" text-anchor="middle">Weighted impurity gain на прикладі поділу</text>
+
+  <rect class="box parent" x="548" y="115" width="440" height="130" rx="20"/>
+  <text class="label" x="768" y="160">Батьківський вузол P</text>
+  <text class="small" x="768" y="198">[A,A,B,B] · Gini=0.5 · Entropy=1</text>
+
+  <path class="arrow" d="M768,245 L768,326"/>
+  <rect class="box" x="598" y="326" width="340" height="100" rx="18"/>
+  <text class="label" x="768" y="370">Поріг xj &lt;= t</text>
+  <text class="small" x="768" y="404">розділяє мітки за ознакою</text>
+
+  <path class="arrow" d="M598,376 L445,500"/>
+  <path class="arrow" d="M938,376 L1091,500"/>
+
+  <rect class="box left" x="245" y="500" width="400" height="150" rx="20"/>
+  <text class="label" x="445" y="548">Лівий вузол L</text>
+  <text class="small" x="445" y="588">[A,A] · nL=2</text>
+  <text class="small" x="445" y="622">Gini=0 · Entropy=0</text>
+
+  <rect class="box right" x="891" y="500" width="400" height="150" rx="20"/>
+  <text class="label" x="1091" y="548">Правий вузол R</text>
+  <text class="small" x="1091" y="588">[B,B] · nR=2</text>
+  <text class="small" x="1091" y="622">Gini=0 · Entropy=0</text>
+
+  <path class="arrow" d="M445,650 L600,780"/>
+  <path class="arrow" d="M1091,650 L936,780"/>
+  <rect class="box gain" x="510" y="780" width="516" height="150" rx="20"/>
+  <text class="label" x="768" y="828">Weighted child impurity = 0</text>
+  <text class="small" x="768" y="868">Gain = I(P) - I(children)</text>
+  <text class="small" x="768" y="902">Gini gain=0.5 · Entropy gain=1</text>
+</svg>
