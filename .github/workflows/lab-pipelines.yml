@@ -2,15 +2,7 @@ name: Laboratory Pipelines
 
 on:
   push:
-    paths:
-      - "Lab*/**"
-      - ".github/workflows/lab-pipelines.yml"
-      - ".github/agents/**"
   pull_request:
-    paths:
-      - "Lab*/**"
-      - ".github/workflows/lab-pipelines.yml"
-      - ".github/agents/**"
   workflow_dispatch:
 
 permissions:
